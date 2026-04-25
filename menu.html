@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu — Bandra Brew Co.</title>
+  <meta name="description" content="Explore Bandra Brew Co.'s full menu — espresso bar, filter coffee, cold drinks, matcha, teas, and freshly baked pastries in Bandra West, Mumbai.">
+  <script>
+    window.tailwind = {
+      config: {
+        theme: {
+          extend: {
+            colors: {
+              terracotta: { DEFAULT: '#C4622D', light: '#D4784A', dark: '#A84E22' },
+              espresso:   { DEFAULT: '#2C1810', light: '#3D2418' },
+              cream:      { DEFAULT: '#FAF3E0', dark: '#F0E8CC' },
+              gold:       { DEFAULT: '#D4A853', light: '#E0BC72' }
+            },
+            fontFamily: {
+              serif: ['Playfair Display', 'Georgia', 'serif'],
+              sans:  ['Inter', 'system-ui', 'sans-serif']
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;}
+    body{font-family:'Inter',sans-serif;}
+    #navbar{background:transparent;transition:all .35s ease;position:fixed;top:0;left:0;right:0;z-index:50;}
+    #navbar.scrolled{background:rgba(250,243,224,.97);backdrop-filter:blur(12px);box-shadow:0 1px 20px rgba(44,24,16,.08);}
+    .nav-desktop{display:none;align-items:center;gap:28px;}
+    @media(min-width:768px){.nav-desktop{display:flex;}.mob-btn{display:none!important;}}
+    .mob-menu{display:none;flex-direction:column;gap:16px;padding:20px 24px;background:rgba(250,243,224,.98);backdrop-filter:blur(12px);border-top:1px solid rgba(44,24,16,.08);}
+    .nav-link{font-size:.875rem;font-weight:500;color:rgba(44,24,16,.75);text-decoration:none;transition:color .2s;}
+    .nav-link:hover,.nav-link.active{color:#C4622D;}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease;}
+    .reveal.in{opacity:1;transform:translateY(0);}
+    .tab-btn{padding:10px 22px;border-radius:999px;font-size:.875rem;font-weight:500;border:2px solid #C4622D;color:#C4622D;background:transparent;cursor:pointer;transition:all .2s;}
+    .tab-btn.active,.tab-btn:hover{background:#C4622D;color:#FAF3E0;}
+    .menu-card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(44,24,16,.06);transition:transform .2s,box-shadow .2s;}
+    .menu-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(44,24,16,.12);}
+    .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.7rem;font-weight:600;letter-spacing:.04em;}
+    .tag-veg{background:#E8F5E9;color:#2E7D32;}
+    .tag-vegan{background:#F3E5F5;color:#6A1B9A;}
+    .tag-gf{background:#FFF3E0;color:#E65100;}
+    .tag-new{background:#C4622D;color:#FAF3E0;}
+    .tag-popular{background:#D4A853;color:#2C1810;}
+    .hero-inner{padding-top:140px;padding-bottom:80px;text-align:center;background:linear-gradient(160deg,#2C1810 0%,#3D2418 60%,#4A2E1C 100%);}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .marquee-track{display:flex;animation:marquee 28s linear infinite;width:max-content;}
+  </style>
+</head>
+<body style="background:#FAF3E0;color:#2C1810;margin:0;padding:0;">
+
+<!-- NAV -->
+<nav id="navbar">
+  <div style="max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:68px;">
+    <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px;">
+      <div style="width:36px;height:36px;background:#C4622D;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+        <span style="font-size:18px;">☕</span>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;color:#FAF3E0;">Bandra Brew Co.</span>
+    </a>
+    <div class="nav-desktop">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="menu.html" class="nav-link active">Menu</a>
+      <a href="about.html" class="nav-link">Our Story</a>
+      <a href="events.html" class="nav-link">Events</a>
+      <a href="contact.html" class="nav-link">Find Us</a>
+      <a href="contact.html" style="background:#C4622D;color:#FAF3E0;padding:10px 22px;border-radius:999px;font-size:.875rem;font-weight:600;text-decoration:none;">Order Pickup</a>
+    </div>
+    <button id="mob-btn" class="mob-btn" style="background:none;border:none;cursor:pointer;padding:6px;" aria-label="Toggle menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FAF3E0" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="mob-menu" class="mob-menu">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="menu.html" class="nav-link active">Menu</a>
+    <a href="about.html" class="nav-link">Our Story</a>
+    <a href="events.html" class="nav-link">Events</a>
+    <a href="contact.html" class="nav-link">Find Us</a>
+    <a href="contact.html" style="background:#C4622D;color:#FAF3E0;padding:10px 22px;border-radius:999px;font-size:.875rem;font-weight:600;text-decoration:none;display:inline-block;">Order Pickup</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-inner">
+  <p class="reveal" style="color:#C4622D;font-size:.8rem;letter-spacing:.18em;font-weight:600;text-transform:uppercase;margin-bottom:12px;">Our Menu</p>
+  <h1 class="reveal" style="font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:700;color:#FAF3E0;line-height:1.15;margin-bottom:16px;">Every Cup, a <em style="color:#C4622D;">Story</em></h1>
+  <p class="reveal" style="color:rgba(250,243,224,.7);font-size:1.05rem;max-width:520px;margin:0 auto 32px;">Single-origin beans sourced from small farms in Coorg, Chikmagalur, and beyond — brewed with obsessive care.</p>
+  <div class="reveal" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+    <span style="background:rgba(196,98,45,.2);color:#D4784A;border:1px solid rgba(196,98,45,.3);padding:6px 16px;border-radius:999px;font-size:.8rem;font-weight:500;">100% Arabica</span>
+    <span style="background:rgba(196,98,45,.2);color:#D4784A;border:1px solid rgba(196,98,45,.3);padding:6px 16px;border-radius:999px;font-size:.8rem;font-weight:500;">Seasonal Specials</span>
+    <span style="background:rgba(196,98,45,.2);color:#D4784A;border:1px solid rgba(196,98,45,.3);padding:6px 16px;border-radius:999px;font-size:.8rem;font-weight:500;">Plant-based Options</span>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div style="background:#C4622D;padding:14px 0;overflow:hidden;">
+  <div class="marquee-track">
+    <span style="color:#FAF3E0;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;padding:0 32px;">☕ Flat White &nbsp;·&nbsp; Pour Over &nbsp;·&nbsp; Cold Brew &nbsp;·&nbsp; Oat Latte &nbsp;·&nbsp; Matcha &nbsp;·&nbsp; Filter Kaapi &nbsp;·&nbsp; Cortado &nbsp;·&nbsp; Iced Mocha &nbsp;·&nbsp; Croissant &nbsp;·&nbsp; Banana Bread &nbsp;·&nbsp;</span>
+    <span style="color:#FAF3E0;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;padding:0 32px;">☕ Flat White &nbsp;·&nbsp; Pour Over &nbsp;·&nbsp; Cold Brew &nbsp;·&nbsp; Oat Latte &nbsp;·&nbsp; Matcha &nbsp;·&nbsp; Filter Kaapi &nbsp;·&nbsp; Cortado &nbsp;·&nbsp; Iced Mocha &nbsp;·&nbsp; Croissant &nbsp;·&nbsp; Banana Bread &nbsp;·&nbsp;</span>
+  </div>
+</div>
+
+<!-- MENU SECTION -->
+<div style="max-width:1100px;margin:0 auto;padding:72px 24px;">
+  <!-- TAB BUTTONS -->
+  <div class="reveal" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:52px;">
+    <button class="tab-btn active" data-tab="espresso" onclick="switchTab('espresso')">Espresso Bar</button>
+    <button class="tab-btn" data-tab="filter" onclick="switchTab('filter')">Filter Coffee</button>
+    <button class="tab-btn" data-tab="cold" onclick="switchTab('cold')">Cold Drinks</button>
+    <button class="tab-btn" data-tab="matcha" onclick="switchTab('matcha')">Matcha &amp; Tea</button>
+    <button class="tab-btn" data-tab="food" onclick="switchTab('food')">Food &amp; Pastries</button>
+  </div>
+
+  <!-- ESPRESSO BAR -->
+  <div id="espresso" class="tab-content">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;">
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Flat White</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 280</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Silky microfoam over a double ristretto. Our most popular espresso drink — smooth, bold, and perfectly balanced.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-popular">Popular</span><span class="tag tag-veg">Veg</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Cortado</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 240</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Equal parts espresso and warm milk. Small but mighty — for those who like their coffee to speak first.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-veg">Veg</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Cappuccino</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 260</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Classic Italian ratio — one part espresso, one part steamed milk, one part froth. Generous and comforting.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-veg">Veg</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Oat Latte</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 320</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Our house espresso with Oatly oat milk. Naturally sweet and gloriously creamy — a bestseller for good reason.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-popular">Popular</span><span class="tag tag-vegan">Vegan</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Americano</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 200</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Double espresso with hot water. Clean, bright, and uncomplicated. Great vehicle for our single-origin beans.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-veg">Veg</span><span class="tag tag-gf">GF</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Gibraltar</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 220</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">A West Coast classic. Ristretto poured into a small glass with steamed whole milk. Intense and velvety.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-new">New</span><span class="tag tag-veg">Veg</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTER COFFEE -->
+  <div id="filter" class="tab-content" style="display:none;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;">
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">V60 Pour Over</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 340</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Hand-poured to order using Hario V60. Rotating single-origins — ask our barista what's on today. Clean and bright.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-popular">Popular</span><span class="tag tag-vegan">Vegan</span><span class="tag tag-gf">GF</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Chemex</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 360</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Thick bonded filters produce an exceptionally clean, tea-like clarity. Beautiful to watch, beautiful to drink.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-vegan">Vegan</span><span class="tag tag-gf">GF</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">AeroPress</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 300</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Bold and smooth with very low acidity. Our baristas have competed with this method — and won.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-vegan">Vegan</span><span class="tag tag-gf">GF</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">South Indian Filter Kaapi</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 180</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Slow-drip decoction made in a traditional stainless steel davara. Served frothy with hot milk in a tumbler set.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-popular">Popular</span><span class="tag tag-veg">Veg</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Siphon Coffee</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 420</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Theatre for your table. Vacuum pressure brews a clean, flavourful cup — like a science experiment you can drink.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-new">New</span><span class="tag tag-vegan">Vegan</span><span class="tag tag-gf">GF</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLD DRINKS -->
+  <div id="cold" class="tab-content" style="display:none;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;">
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">24-Hour Cold Brew</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 300</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Coarse-ground Coorg beans steeped for 24 hours. Ultra-smooth, low-acid, naturally sweet. Served over ice.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-popular">Popular</span><span class="tag tag-vegan">Vegan</span><span class="tag tag-gf">GF</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Nitro Cold Brew</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 360</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Nitrogen-infused cold brew on tap. Cascades like a dark Guinness. Creamy, silky, no milk needed.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-new">New</span><span class="tag tag-vegan">Vegan</span><span class="tag tag-gf">GF</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Iced Oat Latte</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 340</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Double espresso over ice with chilled Oatly. The drink that broke Instagram. Light, refreshing, addictive.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-popular">Popular</span><span class="tag tag-vegan">Vegan</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Iced Mocha</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 360</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Espresso, Valrhona chocolate sauce, cold milk, and ice. Decadent but not too sweet.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-veg">Veg</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Sparkling Cold Brew</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 320</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Cold brew concentrate topped with tonic water and a citrus twist. Effervescent and surprisingly refreshing.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-new">New</span><span class="tag tag-vegan">Vegan</span><span class="tag tag-gf">GF</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MATCHA & TEA -->
+  <div id="matcha" class="tab-content" style="display:none;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;">
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Ceremonial Matcha Latte</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 340</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Grade-A ceremonial matcha whisked with a chasen, topped with steamed oat milk. Earthy, sweet, and vivid green.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-popular">Popular</span><span class="tag tag-vegan">Vegan</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Iced Matcha</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 320</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Ceremonial matcha shaken with honey, poured over cold oat milk and ice. Vibrant and cooling.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-vegan">Vegan</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Masala Chai Latte</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 220</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">House blend of Darjeeling tea, cardamom, ginger, cinnamon, and clove — steeped strong, then steamed with milk.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-veg">Veg</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Turmeric Golden Latte</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 260</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Coconut milk with turmeric, black pepper, ginger, and maple. Warming and genuinely nourishing.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-vegan">Vegan</span><span class="tag tag-gf">GF</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Single-Estate Loose Leaf Tea</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 200</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Rotating Darjeeling first flush, Nilgiri, and seasonal picks. Ask for today's options.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-vegan">Vegan</span><span class="tag tag-gf">GF</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOD & PASTRIES -->
+  <div id="food" class="tab-content" style="display:none;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;">
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Butter Croissant</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 180</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Laminated with French butter, baked fresh each morning. Shattering crust, pillowy interior. Plain or almond-filled.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-popular">Popular</span><span class="tag tag-veg">Veg</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Banana Bread</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 160</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Moist, lightly spiced, with walnut chunks and a caramelised top. Pairs perfectly with our pour over.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-veg">Veg</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Avocado Toast</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 320</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Smashed avo on sourdough with cherry tomatoes, feta, red chilli flakes, and a drizzle of olive oil.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-popular">Popular</span><span class="tag tag-veg">Veg</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Vegan Blueberry Muffin</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 140</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Made with oat flour and coconut oil. Bursting with fresh blueberries, topped with a lemon zest glaze.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-vegan">Vegan</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Granola Yogurt Bowl</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 260</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">House-made granola with seasonal fruit, Greek yogurt, honey, and toasted seeds. Light and satisfying.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-veg">Veg</span><span class="tag tag-gf">GF</span></div>
+      </div>
+      <div class="menu-card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#2C1810;margin:0;">Grilled Cheese Sourdough</h3>
+          <span style="font-weight:700;color:#C4622D;white-space:nowrap;margin-left:12px;">₹ 280</span>
+        </div>
+        <p style="font-size:.875rem;color:rgba(44,24,16,.7);line-height:1.6;margin-bottom:12px;">Aged cheddar and gruyère on thick sourdough. Served with tomato chutney. A proper comfort bite.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tag-new">New</span><span class="tag tag-veg">Veg</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MILK NOTE -->
+  <div class="reveal" style="margin-top:60px;padding:28px 32px;background:rgba(196,98,45,.06);border:1px solid rgba(196,98,45,.15);border-radius:16px;text-align:center;">
+    <p style="font-size:.9rem;color:rgba(44,24,16,.7);margin:0;line-height:1.7;">
+      <strong style="color:#2C1810;">Milk alternatives available:</strong> Oat (+₹40) · Almond (+₹40) · Soy (+₹30) · Coconut (+₹40)<br>
+      All food is prepared in a kitchen that handles nuts, dairy, and gluten. Please inform us of any allergies.
+    </p>
+  </div>
+</div>
+
+<!-- CTA STRIP -->
+<div style="background:#C4622D;padding:72px 24px;text-align:center;">
+  <h2 class="reveal" style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;color:#FAF3E0;margin-bottom:16px;">Ready to visit?</h2>
+  <p class="reveal" style="color:rgba(250,243,224,.85);font-size:1rem;margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto;">Come in, sit down, and let us make something wonderful for you.</p>
+  <div class="reveal" style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+    <a href="contact.html" style="background:#FAF3E0;color:#C4622D;padding:14px 32px;border-radius:999px;font-weight:600;text-decoration:none;font-size:.95rem;">Find Us</a>
+    <a href="https://www.zomato.com" target="_blank" rel="noopener" style="background:transparent;color:#FAF3E0;border:2px solid rgba(250,243,224,.6);padding:14px 32px;border-radius:999px;font-weight:600;text-decoration:none;font-size:.95rem;">Order on Zomato</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="background:#2C1810;color:#FAF3E0;padding:64px 24px 32px;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;margin-bottom:48px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+          <div style="width:32px;height:32px;background:#C4622D;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;">☕</div>
+          <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;">Bandra Brew Co.</span>
+        </div>
+        <p style="font-size:.85rem;color:rgba(250,243,224,.6);line-height:1.7;margin:0;">Third-wave specialty coffee in the heart of Bandra West, Mumbai.</p>
+      </div>
+      <div>
+        <h4 style="font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(250,243,224,.4);margin-bottom:16px;font-weight:600;">Quick Links</h4>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a href="index.html" style="color:rgba(250,243,224,.75);text-decoration:none;font-size:.9rem;">Home</a>
+          <a href="menu.html" style="color:#C4622D;text-decoration:none;font-size:.9rem;">Menu</a>
+          <a href="about.html" style="color:rgba(250,243,224,.75);text-decoration:none;font-size:.9rem;">Our Story</a>
+          <a href="events.html" style="color:rgba(250,243,224,.75);text-decoration:none;font-size:.9rem;">Events</a>
+          <a href="contact.html" style="color:rgba(250,243,224,.75);text-decoration:none;font-size:.9rem;">Find Us</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(250,243,224,.4);margin-bottom:16px;font-weight:600;">Hours</h4>
+        <div style="font-size:.9rem;color:rgba(250,243,224,.75);line-height:1.8;">
+          <p style="margin:0;">Mon – Fri: 7:30 AM – 10:00 PM</p>
+          <p style="margin:0;">Sat – Sun: 8:00 AM – 11:00 PM</p>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(250,243,224,.4);margin-bottom:16px;font-weight:600;">Connect</h4>
+        <div style="display:flex;gap:12px;margin-bottom:16px;">
+          <a href="#" target="_blank" rel="noopener" style="width:36px;height:36px;background:rgba(250,243,224,.08);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#FAF3E0;font-size:16px;">📸</a>
+          <a href="#" target="_blank" rel="noopener" style="width:36px;height:36px;background:rgba(250,243,224,.08);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#FAF3E0;font-size:16px;">🐦</a>
+        </div>
+        <p style="font-size:.85rem;color:rgba(250,243,224,.6);margin:0;line-height:1.6;">14, Chapel Road<br>Bandra West, Mumbai 400 050</p>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(250,243,224,.1);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+      <p style="font-size:.8rem;color:rgba(250,243,224,.4);margin:0;">© <span id="yr"></span> Bandra Brew Co. All rights reserved.</p>
+      <p style="font-size:.8rem;color:rgba(250,243,224,.4);margin:0;">Crafted with ☕ in Bandra</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919876543210" target="_blank" rel="noopener" aria-label="WhatsApp" style="position:fixed;bottom:28px;right:28px;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,.4);z-index:100;text-decoration:none;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60), {passive:true});
+  const mobBtn = document.getElementById('mob-btn');
+  const mobMenu = document.getElementById('mob-menu');
+  mobBtn.addEventListener('click', () => { mobMenu.style.display = mobMenu.style.display === 'flex' ? 'none' : 'flex'; });
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, {threshold: 0.08});
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+  function switchTab(id) {
+    document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(id).style.display = 'block';
+    document.querySelector('[data-tab="' + id + '"]').classList.add('active');
+    document.querySelectorAll('#' + id + ' .reveal').forEach(el => revealObs.observe(el));
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "bandra-brew-co",
+  "version": "1.0.0",
+  "description": "Bandra Brew Co. — third-wave specialty coffee cafe website",
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
+    "dev": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0"
+  }
+}

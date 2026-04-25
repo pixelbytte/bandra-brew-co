@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls \"C:\\\\\\\\Users\\\\\\\\AMD\\\\\\\\websites\\\\\\\\\")",
+      "Bash(powershell *)"
+    ]
+  }
+}
